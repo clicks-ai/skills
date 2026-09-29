@@ -261,13 +261,6 @@ Gemini 3.7 Flash:
 Gemini 3.6 Flash:
 - `gemini-3.6-flash`, `gemini-3.6-flash-minimal`, `gemini-3.6-flash-low`, `gemini-3.6-flash-medium`, `gemini-3.6-flash-high`
 
-Open-weight (self-hosted):
-- `qwen-3.5-9b`
-- `SmolLM3-3B`
-- `SmolLM3-3B-compress`
-- `SmolLM3-3B-compress-distilled`
-- `SmolLM3-3B-distilled`
-
 Example — one steps, pinned to a user-requested model:
 
 ```yaml
