@@ -206,12 +206,36 @@ The optional `model` key sets which model a step's subagent runs on. It is set p
 
 **Only set `model` when the user explicitly requests a specific model for a specific step.** This mirrors the rule about not adding steps unprompted: do not choose, add, or change a step's model on your own initiative. When the user asks for which models exist, provide him with the list of available models. When the user asks for a model on a step, set exactly that model on exactly that step and leave every other step's `model` untouched. When the user says nothing about a step's model, omit the key entirely so the subagent uses the default.
 
-The value must be one of the strings listed below, written verbatim — these are the only accepted values. The `-low` / `-medium` / `-high` / `-xhigh` suffix selects the reasoning-effort variant; the bare name (no suffix) is that model's default variant. If the user names a model that is not in this list, do not guess or substitute the closest match — ask them to pick one of these values.
+The value must be one of the strings listed below, written verbatim — these are the only accepted values. The effort suffix (`-none` / `-minimal` / `-low` / `-medium` / `-high` / `-xhigh` / `-max`) selects the reasoning-effort variant; the bare name (no suffix) is that model's default variant. Not every model supports every effort — only the variants listed for a model are valid. If the user names a model that is not in this list, do not guess or substitute the closest match — ask them to pick one of these values.
 
 Claude:
 - `claude-sonnet-4-6`
 - `claude-opus-4-6`
 - `claude-opus-4-7`
+- `claude-opus-5-5`
+- `claude-sonnet-5-5`
+- `claude-opus-5`
+- `claude-sonnet-5`
+- `claude-opus-4-8`
+- `claude-opus-4-5`
+- `claude-opus-4-1`
+- `claude-opus-4`
+- `claude-sonnet-4-5`
+- `claude-sonnet-4`
+- `claude-haiku-4-5`
+- `claude-haiku-3-5`
+
+GPT-6 Astra:
+- `gpt-6-astra`, `gpt-6-astra-low`, `gpt-6-astra-medium`, `gpt-6-astra-high`, `gpt-6-astra-xhigh`, `gpt-6-astra-max`
+
+GPT-6 Sol:
+- `gpt-6-sol`, `gpt-6-sol-none`, `gpt-6-sol-low`, `gpt-6-sol-medium`, `gpt-6-sol-high`, `gpt-6-sol-xhigh`, `gpt-6-sol-max`
+
+GPT-6 Luna:
+- `gpt-6-luna`, `gpt-6-luna-none`, `gpt-6-luna-low`, `gpt-6-luna-medium`, `gpt-6-luna-high`, `gpt-6-luna-xhigh`, `gpt-6-luna-max`
+
+GPT-5.6 Sol:
+- `gpt-5.6-sol`, `gpt-5.6-sol-none`, `gpt-5.6-sol-low`, `gpt-5.6-sol-medium`, `gpt-5.6-sol-high`, `gpt-5.6-sol-xhigh`, `gpt-5.6-sol-max`
 
 GPT-5.6 Terra:
 - `gpt-5.6-terra`, `gpt-5.6-terra-low`, `gpt-5.6-terra-medium`, `gpt-5.6-terra-high`, `gpt-5.6-terra-xhigh`
@@ -227,6 +251,22 @@ GPT-5.4:
 
 GPT-5.4 mini:
 - `gpt-5.4-mini`, `gpt-5.4-mini-low`, `gpt-5.4-mini-medium`, `gpt-5.4-mini-high`, `gpt-5.4-mini-xhigh`
+
+Gemini 3.8 Flash:
+- `gemini-3.8-flash`, `gemini-3.8-flash-low`, `gemini-3.8-flash-medium`, `gemini-3.8-flash-high`
+
+Gemini 3.7 Flash:
+- `gemini-3.7-flash`, `gemini-3.7-flash-low`, `gemini-3.7-flash-medium`, `gemini-3.7-flash-high`
+
+Gemini 3.6 Flash:
+- `gemini-3.6-flash`, `gemini-3.6-flash-minimal`, `gemini-3.6-flash-low`, `gemini-3.6-flash-medium`, `gemini-3.6-flash-high`
+
+Open-weight (self-hosted):
+- `qwen-3.5-9b`
+- `SmolLM3-3B`
+- `SmolLM3-3B-compress`
+- `SmolLM3-3B-compress-distilled`
+- `SmolLM3-3B-distilled`
 
 Example — one steps, pinned to a user-requested model:
 
